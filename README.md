@@ -1,61 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <a href="https://laravel.com" target="_blank">
+    <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
+  </a>
 </p>
 
-## About Laravel
+<p align="center">
+  <a href="https://github.com/umarmushtaq381-ops/laravel-todo-app/actions">
+    <img src="https://img.shields.io/github/actions/workflow/status/umarmushtaq381-ops/laravel-todo-app/tests.yml?branch=main" alt="Build Status">
+  </a>
+  <a href="https://packagist.org/packages/laravel/framework">
+    <img src="https://img.shields.io/packagist/v/laravel/framework" alt="Laravel Version">
+  </a>
+  <a href="https://github.com/umarmushtaq381-ops/laravel-todo-app/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/umarmushtaq381-ops/laravel-todo-app" alt="License">
+  </a>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# 📝 Todo Application (Laravel 12 + Vue 3.5 + MySQL)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+A **full-stack Todo Application** built with **Laravel 12.0 (API backend)**, **Vue.js 3.5.12 (SPA frontend)**, and **MySQL**.  
+This project follows **OOP best practices** with **Single Action Classes** for business logic, keeping controllers clean and minimal.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ✨ Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- 🔑 **User Authentication** (Register & Login) with Laravel Sanctum  
+- ✅ **Todo Management (CRUD)**  
+  - Title (required), Description (optional)  
+  - Status: `pending`, `in-progress`, `completed`  
+  - Due date (optional)  
+  - Todos are private per user  
+- 📋 **Dashboard**: create, edit, delete, and mark todos complete  
+- 🎨 **Vue 3 SPA** with Vue Router & Axios  
+- ⚡ **RESTful API** with validation & error handling  
+- 🗄️ **MySQL database** with foreign key constraints  
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+**Bonus Features (if enabled):**  
+🔍 Search & filter | 📄 Pagination | 🧪 Unit tests 
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📂 Project Structure
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```
+app/
+  Actions/
+    UserCreateAction.php
+    TodoCreateAction.php
+    TodoUpdateAction.php
+  Http/
+    Controllers/
+  Models/
+resources/
+  js/
+    components/
+      TodoList.vue
+      TodoItem.vue
+      TodoForm.vue
+    views/
+      Login.vue
+      Register.vue
+      Dashboard.vue
+```
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## ⚙️ Installation & Setup
 
-## Contributing
+### 1. Clone Repository
+```bash
+git clone https://github.com/umarmushtaq381-ops/laravel-todo-app.git
+cd laravel-todo-app
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Backend Setup (Laravel 12)
+```bash
+composer install
+cp .env.example .env
+```
 
-## Code of Conduct
+Update `.env` with your MySQL credentials:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=todo_app
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run migrations & seed data:
+```bash
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+Start Laravel server:
+```bash
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+API available at:  
+👉 `http://127.0.0.1:8000/api`
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 3. Frontend Setup (Vue 3.5.12)
+```bash
+npm install
+npm run dev
+```
+
+Frontend available at:  
+👉 `http://localhost:5173`
+
+---
+
+## 📚 API Endpoints
+
+| Method | Endpoint        | Description         | Auth |
+|--------|----------------|---------------------|------|
+| POST   | /api/register  | Register new user   | No   |
+| POST   | /api/login     | Login user          | No   |
+| GET    | /api/todos     | List user todos     | Yes  |
+| POST   | /api/todos     | Create todo         | Yes  |
+| GET    | /api/todos/{id}| Show todo           | Yes  |
+| PUT    | /api/todos/{id}| Update todo         | Yes  |
+| DELETE | /api/todos/{id}| Delete todo         | Yes  |
+
+---
+
+## 🧪 Testing
+
+**Backend (PHPUnit):**
+```bash
+php artisan test
+```
+
+**Frontend (Vitest):**
+```bash
+npm run test
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend**: Laravel 12.0, PHP 8.2+, Sanctum  
+- **Frontend**: Vue 3.5.12, Vue Router, Axios, Vite  
+- **Database**: MySQL  
+- **Testing**: PHPUnit, Vitest  
+- **Dev Tools**: Composer, Node.js, NPM, Docker (optional)  
+
+---
+
+## 👨‍💻 Author
+
+Developed by [Umar Mushtaq](https://github.com/umarmushtaq381-ops).
+
+---
+
+## 📜 License
+
+This project is open-sourced under the [MIT license](https://opensource.org/licenses/MIT).

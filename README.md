@@ -75,6 +75,7 @@ cd laravel-todo-app
 ```bash
 composer install
 cp .env.example .env
+php artisan key:generate
 ```
 
 Update `.env` with your MySQL credentials:

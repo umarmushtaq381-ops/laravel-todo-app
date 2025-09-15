@@ -58,12 +58,9 @@ resources/
       TodoList.vue
       TodoItem.vue
       TodoForm.vue
-    views/
       Login.vue
       Register.vue
       Dashboard.vue
-```
-
 ---
 
 ## ⚙️ Installation & Setup
